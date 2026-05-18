@@ -1,0 +1,26 @@
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Docker/Compose local data
+data/
+logs/
+*.db
+*.db-shm
+*.db-wal
+
+# Dependency/cache directories
+node_modules/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local compose overrides
+compose.override.yaml
+docker-compose.override.yml
