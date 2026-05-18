@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+service="${1:-hapi-hub}"
+compose="${COMPOSE:-docker compose}"
+
+$compose up -d --build "$service"
+
+container_id="$($compose ps -q "$service")"
+if [ -z "$container_id" ]; then
+    echo "No container found for service: $service" >&2
+    exit 1
+fi
+
+for _ in $(seq 1 60); do
+    if docker exec "$container_id" /usr/local/bin/hapi-healthcheck >/dev/null 2>&1; then
+        echo "HAPI Hub health check passed."
+        exit 0
+    fi
+    sleep 2
+done
+
+echo "HAPI Hub did not become healthy in time." >&2
+$compose logs --no-color "$service" >&2
+exit 1

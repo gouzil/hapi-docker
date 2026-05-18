@@ -1,0 +1,10 @@
+.git
+.github
+.multica
+data
+logs
+*.db
+*.db-shm
+*.db-wal
+.env
+node_modules
