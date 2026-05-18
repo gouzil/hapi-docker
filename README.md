@@ -1,5 +1,7 @@
 # HAPI Hub Docker Deployment
 
+[中文文档](README.zh-CN.md)
+
 This repository builds and runs the current [tiann/hapi](https://github.com/tiann/hapi)
 Self-hosted Hub as a Docker container.
 
