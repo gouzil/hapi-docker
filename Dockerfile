@@ -33,9 +33,7 @@ LABEL org.opencontainers.image.title="HAPI Hub" \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates wget \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --home-dir /data --shell /usr/sbin/nologin hapi \
-    && mkdir -p /data \
-    && chown hapi:hapi /data
+    && mkdir -p /data
 
 COPY --from=binary /tmp/hapi /usr/local/bin/hapi
 COPY --from=binary /tmp/licenses/NOTICE /usr/local/share/doc/hapi/NOTICE
@@ -49,7 +47,6 @@ ENV HAPI_HOME=/data \
     HAPI_LISTEN_PORT=3006 \
     HAPI_PUBLIC_URL=http://localhost:3006
 
-USER hapi
 WORKDIR /data
 VOLUME ["/data"]
 EXPOSE 3006
